@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Ngoại Khoa: Viêm Phúc Mạc & Áp Xe Ổ Bụng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .accordion-button svg {
+            transition: transform 0.3s ease;
+        }
+        .accordion-button.open svg {
+            transform: rotate(180deg);
+        }
+        .dark body {
+            background-color: #111827;
+            color: #d1d5db;
+        }
+        ul {
+            padding-left: 20px;
+            list-style-type: disc;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .prose-dark {
+             color: #d1d5db;
+        }
+        .prose-dark strong {
+            color: #fff;
+        }
+        .prose-dark a {
+            color: #93c5fd;
+        }
+        /* Watermark */
+        #watermark {
+            position: fixed;
+            bottom: 50%;
+            left: 50%;
+            transform: translate(-50%, 50%) rotate(-35deg);
+            font-size: 10vw; /* Responsive font size */
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.04);
+            pointer-events: none; /* Allows clicking through the watermark */
+            z-index: 10;
+            white-space: nowrap;
+        }
+        .dark #watermark {
+            color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animated Gradient for Hero Text */
+        @keyframes gradient-x {
+            0%, 100% {
+                background-size: 200% 200%;
+                background-position: left center;
+            }
+            50% {
+                background-size: 200% 200%;
+                background-position: right center;
+            }
+        }
+        .animate-gradient-x {
+            animation: gradient-x 5s ease infinite;
+        }
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-animate.scrolled {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-900 dark:to-black text-gray-800 dark:text-gray-200 antialiased">
+
+    <div id="watermark">TEAMDRCAT</div>
+
+    <!-- Header -->
+    <header class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <svg class="h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                    <h1 class="text-xl font-bold text-gray-900 dark:text-white">Sổ Tay Ngoại Khoa</h1>
+                </div>
+                <nav class="hidden md:flex md:space-x-8">
+                    <a href="#giai-phau" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Giải Phẫu</a>
+                    <a href="#viem-phuc-mac" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Viêm Phúc Mạc</a>
+                    <a href="#ap-xe" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors">Áp Xe</a>
+                </nav>
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-full text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Hero Section -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl bg-gradient-to-r from-blue-600 via-green-500 to-red-500 bg-clip-text text-transparent animate-gradient-x">Sổ Tay Cấp Cứu Bụng Ngoại Khoa</h1>
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-400">Tổng hợp chi tiết, cập nhật về Viêm Phúc Mạc & Áp Xe Trong Ổ Bụng.</p>
+        </div>
+
+        <div class="space-y-8">
+            <!-- Section 1: GIẢI PHẪU & SINH LÝ PHÚC MẠC -->
+            <div id="giai-phau" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl scroll-animate">
+                <div class="accordion-button flex justify-between items-center p-6 cursor-pointer bg-blue-50 dark:bg-blue-900/20">
+                    <div class="flex items-center space-x-4">
+                        <div class="p-3 bg-blue-100 dark:bg-blue-900 rounded-full">
+                            <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">I. Giải Phẫu & Sinh Lý Phúc Mạc</h2>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div class="accordion-content">
+                    <div class="p-6 prose dark:prose-dark max-w-none">
+                        <h4>1.1. Giải phẫu</h4>
+                        <ul>
+                            <li><strong>Tổng quan:</strong> Là lớp thanh mạc lớn nhất cơ thể (1.5-2 m²), gồm lá tạng (phủ tạng) và lá thành (lót thành bụng). Lá thành có cùng thần kinh cảm giác với thành bụng -> đau khu trú rõ.</li>
+                            <li><strong>Phân chia ổ bụng:</strong> Mạc treo đại tràng ngang chia làm 2 tầng:
+                                <ul>
+                                    <li><strong>Tầng trên:</strong> Chứa các khoang quan trọng như <strong>Khoang Morisson</strong> (gan-thận, thấp nhất khi nằm) và <strong>Hậu cung mạc nối</strong> (sau dạ dày).</li>
+                                    <li><strong>Tầng dưới:</strong> Nơi thấp nhất là <strong>Túi cùng Douglas</strong>.</li>
+                                </ul>
+                            </li>
+                             <li><strong>Mạc nối lớn:</strong> "Cảnh sát của ổ bụng", di động để bọc lấy và khu trú ổ viêm.</li>
+                        </ul>
+                        <h4>1.2. Sinh lý</h4>
+                        <ul>
+                            <li><strong>Chức năng:</strong> Hàng rào bảo vệ, trao đổi dịch mạnh mẽ (thẩm phân phúc mạc), hấp thu.</li>
+                            <li><strong>Dịch phúc mạc:</strong> Bình thường có ~30 ml dịch trong, vô trùng, giúp bôi trơn các tạng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: VIÊM PHÚC MẠC (VPM) -->
+            <div id="viem-phuc-mac" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl scroll-animate">
+                 <div class="accordion-button flex justify-between items-center p-6 cursor-pointer bg-green-50 dark:bg-green-900/20">
+                    <div class="flex items-center space-x-4">
+                         <div class="p-3 bg-green-100 dark:bg-green-900 rounded-full">
+                             <svg class="w-8 h-8 text-green-600 dark:text-green-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 10-2.636 6.364M16.5 12V8.25" />
+                             </svg>
+                         </div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">II. Viêm Phúc Mạc (VPM)</h2>
+                    </div>
+                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                 <div class="accordion-content">
+                    <div class="p-6 prose dark:prose-dark max-w-none">
+                        <h4>2.1. Phân loại & Sinh lý bệnh</h4>
+                         <ul>
+                            <li><strong>VPM Tiên phát (SBP):</strong> Không có nguồn tổn thương tạng, thường do xơ gan. Điều trị nội khoa.</li>
+                            <li><strong>VPM Thứ phát:</strong> Phổ biến nhất, do thủng/hoại tử tạng. Bắt buộc phẫu thuật.</li>
+                            <li><strong>VPM Tam phát:</strong> VPM dai dẳng sau điều trị, thường do nấm/vi khuẩn cơ hội.</li>
+                             <li><strong>Sinh lý bệnh:</strong> Mất dịch -> giảm thể tích -> sốc. Độc tố vi khuẩn -> giãn mạch -> <strong>sốc nhiễm khuẩn</strong>. Gây suy đa tạng (thận, phổi - ARDS, gan).</li>
+                        </ul>
+                        <h4 class="text-xl font-semibold mt-6 mb-4">2.2. Chẩn đoán VPM Thứ Phát</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <h5 class="font-bold">A. Chẩn đoán lâm sàng:</h5>
+                                <ul>
+                                    <li><strong>Triệu chứng cơ năng:</strong> Đau bụng (dữ dội, liên tục, lan tỏa), Nôn/buồn nôn, Bí trung đại tiện.</li>
+                                    <li><strong>Triệu chứng toàn thân:</strong> Hội chứng nhiễm trùng-nhiễm độc (sốt cao, rét run, mạch nhanh, tụt HA, vẻ mặt hốc hác, môi khô, lưỡi bẩn).</li>
+                                    <li><strong>Triệu chứng thực thể (KHÁM BỤNG):</strong>
+                                        <ul>
+                                            <li><u>Nhìn:</u> Bụng chướng, không di động theo nhịp thở.</li>
+                                            <li><u>Sờ:</u> <strong>Co cứng thành bụng</strong> (như gỗ) là dấu hiệu chắc chắn nhất. Nếu không rõ, có <strong>Cảm ứng phúc mạc (Blumberg +)</strong>.</li>
+                                            <li><u>Gõ:</u> <strong>Mất vùng đục trước gan</strong> (trong thủng tạng rỗng), gõ đục vùng thấp (do dịch).</li>
+                                            <li><u>Nghe:</u> Nhu động ruột mất (bụng im lặng).</li>
+                                            <li><u>Thăm trực tràng/âm đạo:</u> <strong>Túi cùng Douglas phồng, đau chói</strong> là dấu hiệu cực kỳ giá trị.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-bold">B. Chẩn đoán cận lâm sàng:</h5>
+                                <ul>
+                                    <li><strong>Xét nghiệm máu:</strong>
+                                        <ul>
+                                            <li><u>Công thức máu:</u> Bạch cầu tăng cao (>15 G/L), Neutrophil chiếm ưu thế.</li>
+                                            <li><u>Chất chỉ điểm viêm:</u> CRP, Procalcitonin (PCT) tăng rất cao.</li>
+                                            <li><u>Sinh hóa:</u> Đánh giá suy tạng (Ure, Creatinine tăng), toan chuyển hóa (Lactate tăng, Bicarbonate giảm).</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Chẩn đoán hình ảnh:</strong>
+                                        <ul>
+                                            <li><u>X-quang bụng đứng không chuẩn bị:</u> Mục tiêu chính là tìm <strong>liềm hơi dưới hoành</strong>. Có thể thấy các dấu hiệu liệt ruột (quai ruột giãn, mức nước-hơi).</li>
+                                            <li><u>Siêu âm tại giường (FAST):</u> Nhanh chóng phát hiện dịch tự do trong ổ bụng. Có thể gợi ý nguyên nhân (VRT, áp xe gan vỡ...).</li>
+                                            <li><u><strong>CT scan bụng có cản quang:</strong></u> Là <strong>TIÊU CHUẨN VÀNG</strong>. Cho phép:
+                                                <ul>
+                                                    <li>Phát hiện lượng khí và dịch tự do dù rất nhỏ.</li>
+                                                    <li>Xác định chính xác nguyên nhân và vị trí tổn thương (thủng, viêm, áp xe).</li>
+                                                    <li>Đánh giá mức độ nặng và các biến chứng.</li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <h4 class="text-xl font-semibold mt-6 mb-4">2.3. CHIẾN LƯỢC ĐIỀU TRỊ VPM THỨ PHÁT</h4>
+                        <div class="bg-gray-100 dark:bg-gray-700/50 p-4 rounded-lg">
+                            <p class="font-bold text-lg text-red-600 dark:text-red-400">VPM thứ phát là một cấp cứu ngoại khoa. Điều trị phải nhanh chóng, đồng bộ 3 mũi nhọn:</p>
+                             <ol class="list-decimal pl-5 mt-4 space-y-4">
+                                <li>
+                                    <strong>Hồi sức tích cực (Resuscitation):</strong>
+                                    <ul>
+                                        <li><strong>Mục tiêu:</strong> Ổn định huyết động (MAP > 65mmHg, nước tiểu > 0.5ml/kg/h).</li>
+                                        <li><strong>Hành động:</strong> Đặt đường truyền TM lớn, bù dịch tinh thể (ví dụ: Ringer Lactate) 30ml/kg trong 3 giờ đầu, dùng thuốc vận mạch (Norepinephrine) nếu cần. Đặt sonde dạ dày, sonde tiểu.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Kháng sinh phổ rộng (Antibiotics):</strong>
+                                    <ul>
+                                        <li><strong>Nguyên tắc:</strong> Dùng ngay trong giờ đầu, đường tĩnh mạch, liều cao.</li>
+                                        <li><strong>Lựa chọn theo kinh nghiệm:</strong>
+                                             <ul>
+                                                 <li><u>Nguồn gốc cộng đồng (thấp/trung bình):</u> Cephalosporin thế hệ 3 (Ceftriaxone) + Metronidazole.</li>
+                                                 <li><u>Nguy cơ cao/Bệnh viện:</u> Piperacillin-Tazobactam hoặc Carbapenem (Imipenem, Meropenem).</li>
+                                             </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                 <li>
+                                     <strong>Phẫu thuật kiểm soát nguồn nhiễm (Source Control):</strong>
+                                     <ul>
+                                        <li><strong>Mục tiêu:</strong> Loại bỏ nguyên nhân, rửa sạch ổ bụng, dẫn lưu.</li>
+                                        <li><strong>Kỹ thuật tùy nguyên nhân:</strong>
+                                             <ul>
+                                                 <li><u>Thủng loét DD-TT:</u> Khâu lỗ thủng + đắp mạc nối (Graham patch).</li>
+                                                 <li><u>VRT vỡ:</u> Cắt ruột thừa (thường là nội soi), rửa bụng.</li>
+                                                 <li><u>Thủng túi thừa/Ung thư đại tràng:</u> Phẫu thuật Hartmann (cắt đoạn ruột, làm HMNT) là lựa chọn an toàn nhất trong môi trường viêm phúc mạc bẩn.</li>
+                                                 <li><u>Hoại tử ruột:</u> Cắt đoạn ruột hoại tử, có thể cần mổ lại kế hoạch ("second-look").</li>
+                                             </ul>
+                                        </li>
+                                         <li><strong>Các tình huống đặc biệt:</strong> Phẫu thuật kiểm soát tổn thương (Damage Control Surgery) cho bệnh nhân sốc nặng, để hở bụng và dùng hệ thống hút áp lực âm (NPWT/VAC).</li>
+                                     </ul>
+                                 </li>
+                             </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: ÁP XE TRONG Ổ BỤNG -->
+            <div id="ap-xe" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl scroll-animate">
+                <div class="accordion-button flex justify-between items-center p-6 cursor-pointer bg-red-50 dark:bg-red-900/20">
+                    <div class="flex items-center space-x-4">
+                        <div class="p-3 bg-red-100 dark:bg-red-900 rounded-full">
+                            <svg class="w-8 h-8 text-red-600 dark:text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 002.225-2.52h.001z" />
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">III. Áp Xe Trong Ổ Bụng</h2>
+                    </div>
+                   <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                 <div class="accordion-content">
+                     <div class="p-6 prose dark:prose-dark max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">3.1. Chẩn đoán Áp xe</h4>
+                         <div class="space-y-4">
+                            <div>
+                               <h5 class="font-bold">A. Đại cương:</h5>
+                               <ul>
+                                   <li>Là ổ tụ mủ được khu trú hóa bởi vỏ bao, là hậu quả của VPM không lan tỏa hoặc biến chứng sau mổ.</li>
+                               </ul>
+                               <h5 class="font-bold mt-4">B. Chẩn đoán lâm sàng:</h5>
+                               <ul>
+                                   <li><strong>Toàn thân:</strong> Sốt cao, dai dẳng, kiểu "cây thông" (sốt cao vút rồi hạ), rét run, suy kiệt.</li>
+                                   <li><strong>Tại chỗ (Triệu chứng phụ thuộc vị trí):</strong>
+                                       <ul>
+                                           <li><strong>Áp xe dưới hoành:</strong> Đau hạ sườn/đáy ngực, khó thở, vòm hoành bị đẩy cao, và dấu hiệu kinh điển là **NẤC** (do kích thích thần kinh hoành).</li>
+                                           <li><strong>Áp xe Douglas (tiểu khung):</strong> Gây các "dấu hiệu vay mượn" từ cơ quan lân cận: Kích thích bàng quang (đái buốt) & trực tràng (mót rặn). Thăm trực tràng thấy khối phồng, đau chói là dấu hiệu then chốt.</li>
+                                           <li><strong>Áp xe gan:</strong> Đau hạ sườn phải, gan to, ấn kẽ sườn (+).</li>
+                                            <li><strong>Áp xe cơ Psoas:</strong> Sốt, đau lưng hông, đi khập khiễng, nghiệm pháp duỗi hông (psoas sign) dương tính.</li>
+                                       </ul>
+                                   </li>
+                               </ul>
+                           </div>
+                           <div>
+                               <h5 class="font-bold">C. Chẩn đoán cận lâm sàng:</h5>
+                               <ul>
+                                   <li><strong>Siêu âm:</strong> Rất tốt để phát hiện các ổ áp xe gần thành bụng hoặc trong gan. Thấy khối tụ dịch không đồng nhất, có vỏ bao.</li>
+                                   <li><strong>CT scan có cản quang:</strong> Là <strong>TIÊU CHUẨN VÀNG</strong>.
+                                       <ul>
+                                           <li>Hình ảnh điển hình: khối tụ dịch tỷ trọng thấp, có **vỏ bao dày ngấm thuốc cản quang mạnh (rim enhancement)**.</li>
+                                           <li>Có thể thấy bọt khí bên trong ổ áp xe (dấu hiệu đặc hiệu của nhiễm trùng kỵ khí).</li>
+                                           <li>Đánh giá chính xác vị trí, kích thước, và lập kế hoạch cho việc dẫn lưu.</li>
+                                       </ul>
+                                   </li>
+                               </ul>
+                           </div>
+                        </div>
+
+                         <h4 class="text-xl font-semibold mt-6 mb-4">3.2. CHIẾN LƯỢC ĐIỀU TRỊ ÁP XE</h4>
+                          <div class="bg-gray-100 dark:bg-gray-700/50 p-4 rounded-lg">
+                            <p class="font-bold text-lg text-red-600 dark:text-red-400">Nguyên tắc vàng: "Ubi pus, ibi evacua" (Ở đâu có mủ, ở đó phải tháo) + Kháng sinh.</p>
+                             <ol class="list-decimal pl-5 mt-4 space-y-4">
+                                 <li>
+                                     <strong>Lựa chọn đầu tay: Dẫn lưu qua da (Percutaneous Drainage):</strong>
+                                     <ul>
+                                         <li><strong>Phương pháp:</strong> Đặt một catheter (ống thông) vào ổ áp xe dưới hướng dẫn của siêu âm hoặc CT scan.</li>
+                                         <li><strong>Chỉ định:</strong> Hầu hết các ổ áp xe đơn độc, có đường vào an toàn.</li>
+                                         <li><strong>Ưu điểm:</strong> Hiệu quả cao (>85%), ít xâm lấn, tránh được cuộc mổ lớn.</li>
+                                     </ul>
+                                 </li>
+                                 <li>
+                                     <strong>Các phương pháp khác:</strong>
+                                     <ul>
+                                         <li><strong>Dẫn lưu qua ngả tự nhiên:</strong> Dẫn lưu áp xe Douglas qua trực tràng hoặc âm đạo.</li>
+                                         <li><strong>Phẫu thuật (mở/nội soi):</strong> Khi dẫn lưu qua da thất bại, áp xe đa ổ, có hoại tử rắn hoặc cần xử lý nguyên nhân (ví dụ rò miệng nối).</li>
+                                     </ul>
+                                 </li>
+                                  <li>
+                                     <strong>Kháng sinh:</strong>
+                                      <ul>
+                                          <li>Luôn cần thiết, dùng đường tĩnh mạch, phổ rộng.</li>
+                                          <li>Thời gian điều trị kéo dài hơn VPM, thường là 2-4 tuần, tùy đáp ứng lâm sàng và kết quả cấy mủ.</li>
+                                      </ul>
+                                  </li>
+                             </ol>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Back to top button -->
+    <button id="to-top-button" title="Go To Top" class="hidden fixed z-50 bottom-10 right-10 p-4 border-0 w-14 h-14 rounded-full shadow-md bg-blue-600 hover:bg-blue-700 text-white text-lg font-semibold transition-all duration-300 transform hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M12 4l8 8h-6v8h-4v-8H4l8-8z" /></svg>
+    </button>
+    
+    <footer class="bg-white dark:bg-gray-800 border-t dark:border-gray-700 mt-12">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500 dark:text-gray-400 text-sm">
+             <p class="font-bold">Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật.</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Dark Mode Toggle
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const userTheme = localStorage.getItem('theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            const themeCheck = () => {
+                if (userTheme === 'dark' || (!userTheme && systemTheme)) {
+                    document.documentElement.classList.add('dark');
+                    moonIcon.classList.add('hidden');
+                    sunIcon.classList.remove('hidden');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            };
+
+            const themeSwitch = () => {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+                themeCheck();
+            };
+            
+            darkModeToggle.addEventListener('click', themeSwitch);
+            themeCheck();
+
+            // Accordion Logic
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    button.classList.toggle('open');
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // Back to Top Button Logic
+            const toTopButton = document.getElementById('to-top-button');
+            window.onscroll = () => {
+                if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                    toTopButton.classList.remove('hidden');
+                } else {
+                    toTopButton.classList.add('hidden');
+                }
+            };
+            toTopButton.onclick = () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // Scroll Animation Logic
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('scrolled');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const elementsToAnimate = document.querySelectorAll('.scroll-animate');
+            elementsToAnimate.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+
